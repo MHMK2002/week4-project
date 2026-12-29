@@ -1,7 +1,9 @@
 package com.mse.expensesplit
 
+import com.mse.expensesplit.data.ExpenseErrors
 import com.mse.expensesplit.data.ExpenseValidator
 import com.mse.expensesplit.data.Member
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 
@@ -27,5 +29,35 @@ class ExpenseValidatorTest {
             members = members
         )
         assertNotNull(errors.participants)
+    }
+
+    @Test
+    fun validate_blankTitle_returnsTitleError() {
+        val errors = ExpenseValidator.validate(
+            title = "  ", amountText = "90000",
+            payerId = sara.id, participantIds = listOf(sara.id),
+            members = members
+        )
+        assertNotNull(errors.title)
+    }
+
+    @Test
+    fun validate_payerOutsideGroup_returnsPayerError() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi", amountText = "90000",
+            payerId = "someone-else", participantIds = listOf(sara.id),
+            members = members
+        )
+        assertNotNull(errors.payer)
+    }
+
+    @Test
+    fun validate_validExpense_returnsNoErrors() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi", amountText = "90000",
+            payerId = sara.id, participantIds = listOf(sara.id),
+            members = members
+        )
+        assertEquals(ExpenseErrors(), errors)
     }
 }
