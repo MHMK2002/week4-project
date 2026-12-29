@@ -14,5 +14,10 @@ object ExpenseValidator {
         payerId: String?,
         participantIds: List<String>,
         members: List<Member>
-    ): ExpenseErrors = ExpenseErrors() // stub: no rules yet
+    ): ExpenseErrors {
+        val amount = amountText.toLongOrNull()
+        return ExpenseErrors(
+            amount = if (amount != null && amount > 0) null else "Amount must be a positive whole number"
+        )
+    }
 }
