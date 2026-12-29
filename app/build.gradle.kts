@@ -69,11 +69,3 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
-
-// GroupStoreOrderTest is the Week 4 flaky-test exercise. It is left out of
-// normal test runs so the baseline stays green; run it with -PincludeFlaky.
-tasks.withType<Test>().configureEach {
-    if (!project.hasProperty("includeFlaky")) {
-        exclude("**/GroupStoreOrderTest*")
-    }
-}

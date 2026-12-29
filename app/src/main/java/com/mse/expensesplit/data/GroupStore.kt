@@ -23,6 +23,11 @@ object GroupStore {
 
     fun allGroups(): List<Group> = groups
 
+    /** Empties the store, so each test can start from the same state. */
+    internal fun clear() {
+        groups.clear()
+    }
+
     fun groupById(id: String): Group? = groups.firstOrNull { it.id == id }
 
     fun createGroup(name: String): Group {

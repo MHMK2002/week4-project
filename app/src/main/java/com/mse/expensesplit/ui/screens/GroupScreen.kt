@@ -206,6 +206,20 @@ private fun ExpenseForm(group: Group) {
     FieldError(errors.payer, "payerError")
 
     Text("Shared by", style = MaterialTheme.typography.bodyLarge)
+    if (group.members.isNotEmpty()) {
+        val allIds = group.members.map { it.id }.toSet()
+        val everyoneSelected = participantIds.containsAll(allIds)
+        SecondaryButton(
+            text = if (everyoneSelected) "Clear selection" else "Select everyone",
+            onClick = {
+                participantIds = if (everyoneSelected) emptySet() else allIds
+                errors = errors.copy(participants = null)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("selectEveryone")
+        )
+    }
     group.members.forEach { member ->
         val checked = member.id in participantIds
         Row(
@@ -288,6 +302,20 @@ private fun ReceiptSection(group: Group) {
         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
     )
 
+    Text("Balances", style = MaterialTheme.typography.titleSmall)
+    SettlementCalculator.calculateBalances(group.members, group.expenses).forEach { balance ->
+        val name = balance.member.name
+        Text(
+            when {
+                balance.net > 0 -> "$name gets back ${formatTomans(balance.net)}"
+                balance.net < 0 -> "$name owes ${formatTomans(-balance.net)}"
+                else -> "$name is settled"
+            },
+            modifier = Modifier.testTag("balanceRow"),
+            style = MaterialTheme.typography.bodyLarge
+        )
+    }
+
     Text("Who pays whom", style = MaterialTheme.typography.titleSmall)
     val transfers = SettlementCalculator.calculateTransfers(group.members, group.expenses)
     if (transfers.isEmpty()) {
@@ -319,4 +347,4 @@ private fun FieldError(message: String?, tag: String) {
     }
 }
 
-private fun formatTomans(amount: Long): String = String.format(Locale.US, "%,d tomans", amount)
+internal fun formatTomans(amount: Long): String = String.format(Locale.US, "%,d tomans", amount)
