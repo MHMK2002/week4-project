@@ -302,6 +302,20 @@ private fun ReceiptSection(group: Group) {
         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
     )
 
+    Text("Balances", style = MaterialTheme.typography.titleSmall)
+    SettlementCalculator.calculateBalances(group.members, group.expenses).forEach { balance ->
+        val name = balance.member.name
+        Text(
+            when {
+                balance.net > 0 -> "$name gets back ${formatTomans(balance.net)}"
+                balance.net < 0 -> "$name owes ${formatTomans(-balance.net)}"
+                else -> "$name is settled"
+            },
+            modifier = Modifier.testTag("balanceRow"),
+            style = MaterialTheme.typography.bodyLarge
+        )
+    }
+
     Text("Who pays whom", style = MaterialTheme.typography.titleSmall)
     val transfers = SettlementCalculator.calculateTransfers(group.members, group.expenses)
     if (transfers.isEmpty()) {
