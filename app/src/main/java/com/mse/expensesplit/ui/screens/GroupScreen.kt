@@ -206,6 +206,20 @@ private fun ExpenseForm(group: Group) {
     FieldError(errors.payer, "payerError")
 
     Text("Shared by", style = MaterialTheme.typography.bodyLarge)
+    if (group.members.isNotEmpty()) {
+        val allIds = group.members.map { it.id }.toSet()
+        val everyoneSelected = participantIds.containsAll(allIds)
+        SecondaryButton(
+            text = if (everyoneSelected) "Clear selection" else "Select everyone",
+            onClick = {
+                participantIds = if (everyoneSelected) emptySet() else allIds
+                errors = errors.copy(participants = null)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("selectEveryone")
+        )
+    }
     group.members.forEach { member ->
         val checked = member.id in participantIds
         Row(
