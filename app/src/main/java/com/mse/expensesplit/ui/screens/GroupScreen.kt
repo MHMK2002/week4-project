@@ -347,4 +347,4 @@ private fun FieldError(message: String?, tag: String) {
     }
 }
 
-private fun formatTomans(amount: Long): String = String.format(Locale.US, "%,d tomans", amount)
+internal fun formatTomans(amount: Long): String = String.format(Locale.US, "%,d tomans", amount)

@@ -122,8 +122,9 @@ fun GroupRow(
         ListItem(
             headlineContent = { Text(group.name, style = MaterialTheme.typography.titleMedium) },
             supportingContent = {
+                val total = if (group.expenses.isEmpty()) "" else " · ${formatTomans(group.expenses.sumOf { it.amount })}"
                 Text(
-                    "${group.members.size} members · ${group.expenses.size} expenses",
+                    "${group.members.size} members · ${group.expenses.size} expenses$total",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
