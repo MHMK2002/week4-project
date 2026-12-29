@@ -15,9 +15,11 @@ object ExpenseValidator {
         participantIds: List<String>,
         members: List<Member>
     ): ExpenseErrors {
+        val memberIds = members.map { it.id }.toSet()
         val amount = amountText.toLongOrNull()
         return ExpenseErrors(
-            amount = if (amount != null && amount > 0) null else "Amount must be a positive whole number"
+            amount = if (amount != null && amount > 0) null else "Amount must be a positive whole number",
+            participants = if (participantIds.none { it in memberIds }) "Choose at least one participant." else null
         )
     }
 }
